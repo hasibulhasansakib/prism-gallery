@@ -1,0 +1,15 @@
+build/
+.gradle/
+local.properties
+samples/
+shots/
+*.log
+.idea/
+*.keystore
+*.jks
+dist/*.apk
+*.hprof
+PLAN.md
+STATUS.md
+REVISIONS.md
+INSTALL-BN.md
