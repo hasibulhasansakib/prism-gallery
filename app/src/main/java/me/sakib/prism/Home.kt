@@ -141,7 +141,7 @@ fun LockScreen(a: MainActivity) {
 fun CollScreen(r: Route.Coll) {
     val list = remember(r, Lib.items, Lib.favs) {
         r.list?.let { l -> val ids = Lib.items.asSequence().map { it.id }.toHashSet(); if (r.id.startsWith("static")) l else l.filter { it.id in ids } }
-            ?: if (r.bucketId >= 0) Lib.items.filter { it.bucketId == r.bucketId } else Lib.coll(r.id)?.let { c -> Lib.items.filter(c.pred) } ?: emptyList()
+            ?: if (r.id == "bucket") Lib.items.filter { it.bucketId == r.bucketId } else Lib.coll(r.id)?.let { c -> Lib.items.filter(c.pred) } ?: emptyList()
     }
     if (list.isEmpty()) Column { Header(r.title, null, { Nav.pop() }); Empty(Icons.Rounded.PhotoLibrary, "Nothing here", "No items in ${r.title} yet.") }
     else GridScreen(r.title, "${nItems(list.size)} · ${fmtSize(list.sumOf { it.size })}", list, { Nav.pop() }, grouped = true, headerExtra = {
